@@ -1,0 +1,23 @@
+// ANTES DE RODAR O POJETO TENHA CERTEZA QUE TEM UM AMBIENTE VIRTUAL ATIVADO
+
+// Ctrl + J
+// No simbolo de + escolha bash
+
+// PARA ATIVAR O AMBIENTE VIRTUAL
+
+// .venv\Scripts\activate
+
+// Se a linha te retornar esse simbolo o ambiente está ativado --> (.venv)
+
+// DEPENDENCIAS NECESSARIAS;
+
+// pip install flask pandas pyexcel openpyxl pyexcel-xls pyexcel-xlsx
+
+// Se intalou tudo agora é só rodar.
+
+// PROCESSO PARA RODAR O CÓDIGO;
+
+// Va no arquivo app.py, quando estiver nele no seu lado superio direto terá um triangulo aperte nele e espere.
+// Depois de apertar no seu terminal vai aparecer um link parecido com esse: * Running on http://127.0.0.1:5000
+// Aparescendo fique com o Ctrl pressionado e com o mouse clique nesse link, o site irá rodar.
+

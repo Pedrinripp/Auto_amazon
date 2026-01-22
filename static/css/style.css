@@ -1,0 +1,137 @@
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background: #fafafa;
+    color: #0d1218;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .container {
+    width: 80%;
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: rgba(0, 0, 0, 0.35);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.366);
+    color: white;
+  }
+  
+  .container h2{
+    color: white;
+  }
+
+  img {
+    height: 28px;
+    width: 28px;
+  }
+
+  .container2 {
+    width: 80%;
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: rgba(0, 0, 0, 0.35);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.366);
+  }
+  
+  h2 {
+    text-align: center;
+    color: white;
+  }
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  input[type="file"] {
+    padding: 10px;
+  }
+  
+  button {
+    padding: 10px 33px;
+    border-radius: 18px;
+    border: none;
+    background: none;
+    border: 2px solid #EDE8D0;
+    color: #fafafa;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background: #EDE8D0;
+    color: black;
+    border: 2px solid #fafafa;
+
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  
+  table, th, td {
+    border: 2px solid #EDE8D0;    
+  }
+  
+  th {
+    background-color: #6a7177;
+    color: #fafafa;
+    padding: 10px;
+  }
+  
+  td {
+    padding: 8px;
+    text-align: center;
+  }
+  
+  a {
+    text-decoration: none;
+    color: #0d1218;
+  }
+  
+  .btn-download {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #6a7177;
+    color: white;
+    border: 2px solid #EDE8D0;
+    border-radius: 38px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  
+  .btn-download:hover {
+    background-color: #6a7177dd;
+  }
+  
+  .btn-voltar {
+    display: inline-block;
+    margin-top: 20px;
+    padding:11px 27px; 
+    background: none;
+    border: 2px solid #EDE8D0;
+    color: #fafafa;
+    border-radius: 28px;
+  }
+  
+  .btn-voltar:hover {
+    background: #EDE8D0;
+    border: 2px solid #fafafa;
+
+  }
+
+  
+  
+
+
+
+
+

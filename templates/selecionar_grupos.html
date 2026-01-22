@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Grupos</title>
+    <link rel="icon" href="{{ url_for('static', filename='imagem/monitorando.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/grupos.css') }}">
+
+    <script>
+        window.__LINHAS_COUNTS = JSON.parse(`{{ linhas_counts|tojson|safe }}`);
+        window.__LINHAS = JSON.parse(`{{ linhas|tojson|safe }}`);
+        window.__PREDEFINED = JSON.parse(`{{ predefined|tojson|safe }}`);
+        window.__TOTAL_GERAL = JSON.parse(`{{ total_geral|tojson|safe }}`);
+        window.__COLUNA = JSON.parse(`{{ coluna|tojson|safe }}`);
+    </script>
+
+    <script src="{{ url_for('static', filename='js/grupos.js') }}?v=1.0" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Crie seus grupos personalizados <img src="/static/imagem/monitorando.png" alt="img_monitoramento"> </h2>
+
+        <div class="predef">
+            <label for="predefined-select">Grupos pré-definidos:</label>
+            <select id="predefined-select" aria-label="Grupos pré-definidos">
+                <option value=""> -- Escolha um grupo </option>
+                {% for nome in predefined.keys() %}
+                    <option value="{{ nome }}">{{ nome }}</option>
+                {% endfor %}
+            </select>
+            <button type="button" id="apply-predefined">Aplicar ao grupo atual</button>
+            <button type="button" id="clear-group" class="btn-clear">Desflegar seleção do grupo atual</button>
+             <a href="{{ url_for('index') }}" class="btn-voltar"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi-bi-house" viewBox="0 0 16 16">
+                <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/>
+            </svg></a>
+        </div>
+
+        <div class="counts">
+            <h4>Total de linhas ({{ total_geral }})</h4>
+            <ul id="linhas-list">
+                {% for item in linhas_counts %}
+                    <li data-linha="{{ item.linha }}">{{ item.linha }} (<span class="count">{{ item.count }}</span>)</li>
+                {% endfor %}
+            </ul>
+            <div class="total">Linhas disponiveis: <strong id="total-geral">{{ total_geral }}</strong></div>
+        </div>
+
+
+        <form method="POST" action="/processar_final" id="grupos-form">
+            <input type="hidden" name="coluna" value="{{ coluna }}">
+
+            <div id="grupos-container">
+
+                <div class="grupo" data-index="1">
+                    <h3>Grupo 1</h3>
+                    Nome do grupo:<br>
+                    <input type="text" name="grupo_nome_1" placeholder="Ex: Grupo Principal" required>
+                    <div class="linhas-box" data-group="1"></div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-add" id="btn-add">+ Adicionar Grupo</button>
+            <button type="submit" class="btn-submit">Gerar Arquivos</button>
+        </form>
+    </div>
+</body>
+</html>
